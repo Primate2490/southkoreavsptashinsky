@@ -1,0 +1,205 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #15181e;
+  --muted: #566070;
+  --rule: #d9dde4;
+  --accent: #2b4f9e;
+  --accent-soft: #e8edf8;
+  --sans: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101216;
+    --surface: #171a20;
+    --ink: #e8eaee;
+    --muted: #9aa3b2;
+    --rule: #2b303a;
+    --accent: #8fb0f2;
+    --accent-soft: #1d2433;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 22px; }
+
+/* Шапка */
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding: 72px 0 32px;
+}
+.masthead h1 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+}
+.lede {
+  margin: 0 0 16px;
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  font-weight: 400;
+  max-width: 56ch;
+}
+.intro { margin: 0; color: var(--muted); max-width: 64ch; font-size: 0.98rem; }
+
+nav.toc {
+  font-family: var(--sans);
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+nav.toc a {
+  text-decoration: none;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+nav.toc a:hover { background: var(--accent); color: var(--surface); }
+
+/* Разделы */
+section { padding: 56px 0 0; }
+h2 {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+/* FAQ */
+details {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 52px 16px 20px;
+  font-family: var(--sans);
+  font-weight: 600;
+  line-height: 1.45;
+  position: relative;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+details[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+details .answer { padding: 0 20px 16px; }
+details .answer p { margin: 0 0 12px; }
+details .answer p:last-child { margin-bottom: 0; }
+
+/* Хронология */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.event {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0 0;
+}
+.event time {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--accent);
+  padding: 4px 24px 0 0;
+  text-align: right;
+}
+.event > div {
+  position: relative;
+  border-left: 2px solid var(--rule);
+  padding: 0 0 36px 28px;
+}
+.event > div::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.event:last-child > div { padding-bottom: 0; border-left-color: transparent; }
+.event:last-child > div::before { left: -7px; }
+.event p { margin: 0 0 12px; }
+.event p:last-child { margin-bottom: 0; }
+
+/* Мнение внутри хронологии */
+.event details.opinion {
+  margin-top: 18px;
+  background: var(--accent-soft);
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+.event details.opinion summary {
+  padding: 12px 44px 12px 16px;
+  font-size: 0.92rem;
+  color: var(--accent);
+}
+.event details.opinion summary::after { right: 16px; }
+.event details.opinion .answer {
+  padding: 0 16px 14px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.event details.opinion .answer p { margin: 0 0 10px; }
+.event details.opinion .answer p:last-child { margin-bottom: 0; }
+
+footer { margin-top: 56px; padding-bottom: 56px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  .masthead { padding: 44px 0 28px; }
+  .event { grid-template-columns: 1fr; }
+  .event time { text-align: left; padding: 0 0 6px 30px; }
+  .event > div { margin-left: 5px; padding-left: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  summary::after { transition: none; }
+}

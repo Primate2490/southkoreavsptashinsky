@@ -134,7 +134,7 @@ details .answer p:last-child { margin-bottom: 0; }
 .timeline { list-style: none; margin: 0; padding: 0; }
 .event {
   display: grid;
-  grid-template-columns: 140px 1fr;
+  grid-template-columns: 180px 1fr;
   gap: 0 0;
 }
 .event time {
@@ -145,6 +145,14 @@ details .answer p:last-child { margin-bottom: 0; }
   color: var(--accent);
   padding: 4px 24px 0 0;
   text-align: right;
+}
+.event time .event-title {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
 }
 .event > div {
   position: relative;
